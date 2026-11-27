@@ -6,5 +6,11 @@
 
 import { runBot } from './vendor/makefun-bot.ts';
 import { createStrategy, DEFAULT_PARAMS } from './strategy.ts';
+import type { Bot } from './vendor/makefun-bot.ts';
 
-await runBot(createStrategy(DEFAULT_PARAMS));
+/** Assemble the bot the grader will drive: the flow scalper at its tuned parameters. */
+function buildBot(): Bot {
+  return createStrategy(DEFAULT_PARAMS) as Bot;
+}
+
+await runBot(buildBot());
